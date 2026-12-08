@@ -17,7 +17,7 @@ macOS path is unverified; test coverage is narrow (`build_note`, `process_file`)
 - Is the Docker variant a priority relative to the systemd user unit?
 
 ## Decisions
-- No retry queue: failures are logged; deleting the `.md` re-triggers processing.
+- No retry queue: failures are only logged; no `.md` is written, so the file is retried on the next startup scan.
 - Version lives in git tags + `CHANGELOG.md` only.
 
 ## Related

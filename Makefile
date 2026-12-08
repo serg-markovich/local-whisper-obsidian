@@ -1,4 +1,4 @@
-.PHONY: config install start stop restart status logs test lint clean docker-build docker-up docker-down docker-logs docker-restart
+.PHONY: config install start stop restart status logs test lint verify clean docker-build docker-up docker-down docker-logs docker-restart
 
 CONFIG_DIR  := $(HOME)/.config/local-whisper-obsidian
 SYSTEMD_DIR := $(HOME)/.config/systemd/user
@@ -101,6 +101,12 @@ test:
 lint:
 	$(VENV_DIR)/bin/pip install -q ruff
 	$(VENV_DIR)/bin/ruff check src/
+
+# Lint + tests in a local dev venv (.venv); needs no `make install`. The single check for agents.
+verify:
+	@test -x .venv/bin/pytest || (python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt)
+	.venv/bin/ruff check src/
+	.venv/bin/pytest tests/ -q
 
 clean:
 	rm -f tests/*.md

@@ -12,11 +12,10 @@ One Python module (`src/transcribe.py`) + three Bash watchers; no framework, no 
 - Do not add `pyproject.toml`, frameworks, a DB, or GPU support without asking.
 
 ## Commands
-- Dev setup: `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt`
-- Tests: `pytest tests/ -v` · Lint: `ruff check src/`
+- Verify (lint + tests; creates `.venv` from `requirements-dev.txt` on first run): `make verify`
 - Single file: `python src/transcribe.py path/to/voice.m4a --model small --language auto`
 - `make install` changes the system (sudo apt, venv, systemd user unit): run only when asked.
-- `make test` / `make lint` use the installed venv and need a prior `make install`; in a sandbox use the dev setup above.
+- `make test` / `make lint` use the installed venv and need a prior `make install`; agents use `make verify`.
 
 ## Where things live
 - `src/transcribe.py` — all logic: lazy model (`Transcriber`), `build_note`, `process_file`, CLI `main`.
@@ -31,7 +30,7 @@ One Python module (`src/transcribe.py`) + three Bash watchers; no framework, no 
 - macOS paths are untested by the author: mark macOS changes as needing verification on real macOS.
 
 ## Done means
-- `pytest tests/ -v && ruff check src/` pass.
+- `make verify` passes.
 
 ## Context
 Read `CONTEXT.md` before planning, multi-file changes, or any task touching
@@ -44,5 +43,5 @@ After work that changes state, update §Now / §Next.
 - Docs and commits in English. Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`).
 - Never read, print, or commit `.env`, keys, or tokens.
 - Small, scoped changes; do not refactor unrelated code.
-- Behavior change → add or update a test; user-visible change → update docs.
+- Behavior change → add or update a test where the repo has tests; user-visible change → update docs.
 - Do not push, merge, tag, or release unless asked. Cloud/remote session: work on a branch, open a PR.
