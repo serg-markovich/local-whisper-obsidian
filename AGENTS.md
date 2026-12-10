@@ -33,11 +33,9 @@ One Python module (`src/transcribe.py`) + three Bash watchers; no framework, no 
 - `make verify` passes.
 
 ## Context
-Read `CONTEXT.md` before planning, multi-file changes, or any task touching
-status, roadmap, or past decisions. Skip it for small single-file fixes covered above.
+`CONTEXT.md` is read at session start (see Workspace baseline). Key sections:
 - §Now / §Next — current state and next steps
 - §Decisions — do not reverse without asking
-After work that changes state, update §Now / §Next.
 
 ## Workspace baseline
 - Docs and commits in English. Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`).
@@ -45,3 +43,5 @@ After work that changes state, update §Now / §Next.
 - Small, scoped changes; do not refactor unrelated code.
 - Behavior change → add or update a test where the repo has tests; user-visible change → update docs.
 - Do not push, merge, tag, or release unless asked. Cloud/remote session: work on a branch, open a PR.
+- Session: start by reading this repo's `CONTEXT.md` §Now / §Next, even for a concrete task. At the end, if state
+  changed, update §Now / §Next and propose deleting finished items; delete only after the owner confirms.
